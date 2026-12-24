@@ -46,7 +46,7 @@ def copy_admin_demo(destination: Path, *, redis_url: str) -> Path:
 
 
 def _without_translations(payload: dict) -> None:
-    # The lifecycle check below does not need a Sanic translation environment.
+    # The lifecycle check below does not need a server translation environment.
     payload["i18n"]["use_i18n"] = False
 
 

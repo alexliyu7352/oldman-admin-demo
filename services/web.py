@@ -20,22 +20,12 @@ class WebService(WebApplication):
 
     SERVICE_NAME = "Oldman Admin Demo"
 
-    def get_ext_config(self) -> dict[str, object]:
-        """Enable the async template environment required by Admin."""
-        return {
-            "oas": False,
-            "oas_autodoc": False,
-            "templating_path_to_templates": settings.web.template.dir,
-            "templating_enable_async": True,
-            "logging": False,
-        }
-
     def init(self) -> None:
         """Install sessions and the complete built-in Admin runtime."""
         super().init()
         app = self.runtime_app
         if app is None:
-            raise RuntimeError("Sanic app was not initialized")
+            raise RuntimeError("Web app was not initialized")
 
         # Register the models already loaded by this service's App Registry.
         from apps.demo.admin import DemoProjectAdmin
