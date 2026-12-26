@@ -34,7 +34,7 @@ def upgrade() -> None:
             nullable=False,
         ),
         sa.PrimaryKeyConstraint("id"),
-        sa.UniqueConstraint("name"),
+        sa.UniqueConstraint("name", name=op.f("uq_admin_demo_project_name")),
         info={"oldman_app_label": "demo", "oldman_managed": True},
     )
     op.execute(
