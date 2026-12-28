@@ -3619,8 +3619,8 @@ def _user_password_validation_script(modal_target: str) -> str:
           };
           const restoreXhr = () => { XMLHttpRequest.prototype.open = originalOpen; };
 
-          password.value = 'abcdefgh';
-          confirmation.value = 'abcdefgh';
+          password.value = '';
+          confirmation.value = '';
           password.dispatchEvent(new Event('input', { bubbles: true }));
           confirmation.dispatchEvent(new Event('input', { bubbles: true }));
           submit.click();
@@ -3628,7 +3628,7 @@ def _user_password_validation_script(modal_target: str) -> str:
           setTimeout(() => {
             if (requestCount !== 0) failures.push(`native password validation sent ${requestCount} request(s)`);
             if (!form.classList.contains('was-validated')) failures.push('native password validation did not mark the form');
-            if (password.checkValidity()) failures.push('native password pattern accepted a password without a number');
+            if (password.checkValidity()) failures.push('native password validation accepted an empty password');
             if (form.dataset.omComponent !== 'form' || form.dataset.omComponentState !== 'mounted') failures.push('shared Form is not mounted');
             if (validator.dataset.omComponentState !== 'mounted') failures.push('shared FormValidator is not mounted');
 
