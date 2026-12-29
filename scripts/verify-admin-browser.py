@@ -1380,35 +1380,11 @@ def _create_and_delete_project(
     edit_path = urlparse(str(edit_url)).path
     filtered_location = urlparse(filtered_url)
     expected_location = f"{filtered_location.path}?{filtered_location.query}"
-    edit_opened = client.evaluate(
-        """
-        new Promise((resolve) => {
-          const expectedPath =
-        """
-        + json.dumps(edit_path)
-        + """;
-          const link = document.querySelector('[data-om-table-row] [data-om-column="action"] a');
-          if (!link) {
-            resolve(false);
-            return;
-          }
-          link.click();
-          let attempts = 0;
-          const check = () => {
-            if (location.pathname === expectedPath && document.querySelector('form[data-om-form]')) {
-              resolve(true);
-              return;
-            }
-            if (attempts++ > 240) {
-              resolve(false);
-              return;
-            }
-            setTimeout(check, 50);
-          };
-          check();
-        })
-        """,
-        timeout=15.0,
+    edit_opened = _click_and_wait_for_path(
+        client,
+        '[data-om-table-row] [data-om-column="action"] a',
+        edit_path,
+        "form[data-om-form]",
     )
     if not edit_opened:
         failures.append("create/delete form: row edit link did not open the edit form")
